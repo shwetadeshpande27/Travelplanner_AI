@@ -6,7 +6,7 @@ from sqlalchemy import create_engine, text
 # =========================================================
 
 DATABASE_URL = (
-    "mysql+pymysql://root:swami%4027@localhost:3306/smart_travel_db"
+    "mysql+pymysql://root:your_password@localhost:3306/smart_travel_db"
 )
 
 
