@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Plan Your Trip | Smart Travel Planner</title>
+
+    <link
+        rel="stylesheet"
+        href="/static/css/style.css"
+    >
+
+</head>
+
+
+<body class="planner-page">
+
+
+    <!-- HEADER -->
+
+    <header class="planner-header">
+
+        <div class="planner-header-inner">
+
+            <a
+                href="/"
+                class="planner-logo"
+            >
+                🌍 Smart Travel Planner
+            </a>
+
+
+            <nav class="planner-nav">
+
+                <a href="/">
+                    Home
+                </a>
+
+                <a href="/planner">
+                    Plan Trip
+                </a>
+
+                <a href="/saved-trips">
+                    Saved Trips
+                </a>
+
+            </nav>
+
+        </div>
+
+    </header>
+
+
+    <!-- MAIN CONTENT -->
+
+    <main class="planner-container">
+
+
+        <!-- HERO -->
+
+        <section class="hero">
+
+            <div class="hero-title">
+                Plan your perfect <span>trip</span>
+            </div>
+
+            <div class="hero-text">
+
+                Create a personalized travel itinerary based on
+                your destination, budget, interests and travel group.
+
+            </div>
+
+        </section>
+
+
+        <!-- TRAVEL FORM -->
+
+        <section class="planner-card">
+
+            <div class="planner-card-header">
+
+                <h2>
+                    ✈️ Create Your Travel Plan
+                </h2>
+
+                <p>
+                    Enter your travel details and let our AI
+                    create a personalized itinerary for you.
+                </p>
+
+            </div>
+
+
+            <form
+                method="post"
+                action="/planner"
+                class="travel-form"
+            >
+
+
+                <!-- DESTINATION -->
+
+                <div class="form-group">
+
+                    <label for="destination">
+                        📍 Destination
+                    </label>
+
+                    <input
+                        type="text"
+                        id="destination"
+                        name="destination"
+                        placeholder="Example: Goa"
+                        value="{{ destination | default('', true) }}"
+                        required
+                    >
+
+                </div>
+
+
+                <!-- DAYS -->
+
+                <div class="form-group">
+
+                    <label for="days">
+                        📅 Number of Days
+                    </label>
+
+                    <input
+                        type="number"
+                        id="days"
+                        name="days"
+                        min="1"
+                        max="30"
+                        placeholder="Example: 4"
+                        value="{{ days | default('', true) }}"
+                        required
+                    >
+
+                </div>
+
+
+                <!-- PEOPLE -->
+
+                <div class="form-group">
+
+                    <label for="people">
+                        👥 Number of People
+                    </label>
+
+                    <input
+                        type="number"
+                        id="people"
+                        name="people"
+                        min="1"
+                        max="50"
+                        placeholder="Example: 3"
+                        value="{{ people | default('', true) }}"
+                        required
+                    >
+
+                </div>
+
+
+                <!-- BUDGET -->
+
+                <div class="form-group">
+
+                    <label for="budget">
+                        💰 Total Budget (₹)
+                    </label>
+
+                    <input
+                        type="number"
+                        id="budget"
+                        name="budget"
+                        min="1"
+                        placeholder="Example: 30000"
+                        value="{{ budget | default('', true) }}"
+                        required
+                    >
+
+                </div>
+
+
+                <!-- INTERESTS -->
+
+                <div class="form-group">
+
+                    <label for="interests">
+                        ❤️ Your Interests
+                    </label>
+
+                    <textarea
+                        id="interests"
+                        name="interests"
+                        rows="4"
+                        placeholder="Example: Beaches, food, adventure, shopping"
+                        required
+                    >{{ interests | default('', true) }}</textarea>
+
+                </div>
+
+
+                <!-- GENERATE BUTTON -->
+
+                <button
+                    type="submit"
+                    class="generate-button"
+                >
+                    ✨ Generate My Travel Plan
+                </button>
+
+
+            </form>
+
+        </section>
+
+
+        <!-- AI INFORMATION -->
+
+        <section class="ai-info">
+
+            <div class="ai-info-icon">
+                🤖
+            </div>
+
+            <div>
+
+                <h3>
+                    AI Travel Planning
+                </h3>
+
+                <p>
+                    Your travel requirements are analyzed to create
+                    a personalized itinerary with destination,
+                    budget, weather, food and transportation
+                    recommendations.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================================================= -->
+        <!-- GENERATED RESULT -->
+        <!-- ================================================= -->
+
+        {% if answer %}
+
+        <section class="answer-section">
+
+            <div class="answer-header">
+
+                <h2>
+                    🌍 Your Personalized Travel Plan
+                </h2>
+
+                <p>
+                    Your travel plan is ready.
+                </p>
+
+            </div>
+
+
+            <!-- TRIP SUMMARY -->
+
+            <div class="trip-summary">
+
+                <div class="summary-item">
+
+                    <span class="summary-icon">
+                        📍
+                    </span>
+
+                    <div>
+
+                        <small>
+                            Destination
+                        </small>
+
+                        <strong>
+                            {{ destination }}
+                        </strong>
+
+                    </div>
+
+                </div>
+
+
+                <div class="summary-item">
+
+                    <span class="summary-icon">
+                        📅
+                    </span>
+
+                    <div>
+
+                        <small>
+                            Duration
+                        </small>
+
+                        <strong>
+                            {{ days }} Days
+                        </strong>
+
+                    </div>
+
+                </div>
+
+
+                <div class="summary-item">
+
+                    <span class="summary-icon">
+                        👥
+                    </span>
+
+                    <div>
+
+                        <small>
+                            Travelers
+                        </small>
+
+                        <strong>
+                            {{ people }} People
+                        </strong>
+
+                    </div>
+
+                </div>
+
+
+                <div class="summary-item">
+
+                    <span class="summary-icon">
+                        💰
+                    </span>
+
+                    <div>
+
+                        <small>
+                            Budget
+                        </small>
+
+                        <strong>
+                            ₹{{ budget }}
+                        </strong>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- AI GENERATED PLAN -->
+
+            <div
+                class="answer-content"
+                style="white-space: pre-wrap;"
+            >{{ answer }}</div>
+
+
+            <!-- SAVE TRIP -->
+
+            <div class="save-trip-section">
+
+                <h3>
+                    💾 Save This Trip
+                </h3>
+
+                <p>
+                    Save this itinerary so you can access it later.
+                </p>
+
+
+                <form
+                    method="post"
+                    action="/save-trip"
+                >
+
+                    <input
+                        type="hidden"
+                        name="destination"
+                        value="{{ destination }}"
+                    >
+
+                    <input
+                        type="hidden"
+                        name="days"
+                        value="{{ days }}"
+                    >
+
+                    <input
+                        type="hidden"
+                        name="people"
+                        value="{{ people }}"
+                    >
+
+                    <input
+                        type="hidden"
+                        name="budget"
+                        value="{{ budget }}"
+                    >
+
+                    <input
+                        type="hidden"
+                        name="interests"
+                        value="{{ interests }}"
+                    >
+
+                    <input
+                        type="hidden"
+                        name="itinerary"
+                        value="{{ answer }}"
+                    >
+
+                    <button
+                        type="submit"
+                        class="save-button"
+                    >
+                        💾 Save Trip
+                    </button>
+
+                </form>
+
+            </div>
+
+
+            <!-- CREATE ANOTHER PLAN -->
+
+            <div class="plan-again">
+
+                <a href="/planner">
+                    🔄 Create Another Travel Plan
+                </a>
+
+            </div>
+
+
+        </section>
+
+        {% endif %}
+
+
+        <!-- ================================================= -->
+        <!-- FEATURES -->
+        <!-- ================================================= -->
+
+        <section class="planner-features">
+
+
+            <div class="planner-feature-card">
+
+                <div class="planner-feature-icon">
+                    🗺️
+                </div>
+
+                <h3>
+                    Destination Insights
+                </h3>
+
+                <p>
+                    Get useful places, activities and
+                    recommendations for your destination.
+                </p>
+
+            </div>
+
+
+            <div class="planner-feature-card">
+
+                <div class="planner-feature-icon">
+                    💰
+                </div>
+
+                <h3>
+                    Smart Budget Planning
+                </h3>
+
+                <p>
+                    Get estimated accommodation, food,
+                    transportation and activity costs.
+                </p>
+
+            </div>
+
+
+            <div class="planner-feature-card">
+
+                <div class="planner-feature-icon">
+                    🌤️
+                </div>
+
+                <h3>
+                    Weather Information
+                </h3>
+
+                <p>
+                    Get weather information to help
+                    prepare for your trip.
+                </p>
+
+            </div>
+
+
+            <div class="planner-feature-card">
+
+                <div class="planner-feature-icon">
+                    🤖
+                </div>
+
+                <h3>
+                    Personalized Planning
+                </h3>
+
+                <p>
+                    All the information is combined into
+                    one easy-to-follow travel plan.
+                </p>
+
+            </div>
+
+
+        </section>
+
+
+    </main>
+
+
+    <!-- FOOTER -->
+
+    <footer class="home-footer">
+
+        <p>
+
+            🌍 Smart Travel Planner
+
+            <br>
+
+            Powered by LangChain + Hugging Face
+
+        </p>
+
+    </footer>
+
+
+    <!-- JAVASCRIPT -->
+
+    <script src="/static/js/script.js"></script>
+
+
+</body>
+
+</html>

@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{{ trip["destination"] }} Trip | Smart Travel Planner</title>
+
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+
+<body class="planner-page">
+
+    <!-- HEADER -->
+    <header class="planner-header">
+
+        <div class="planner-header-inner">
+
+            <a href="/" class="planner-logo">
+                🌍 Smart Travel Planner
+            </a>
+
+            <nav class="planner-nav">
+                <a href="/">Home</a>
+                <a href="/planner">Plan Trip</a>
+                <a href="/saved-trips">Saved Trips</a>
+            </nav>
+
+        </div>
+
+    </header>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="planner-container">
+
+        <!-- PAGE HERO -->
+        <section class="hero">
+
+            <div class="hero-title">
+                Your <span>Travel Plan</span>
+            </div>
+
+            <div class="hero-text">
+                View your complete AI-generated itinerary.
+            </div>
+
+        </section>
+
+
+        <!-- TRIP DETAILS -->
+        <section class="trip-details">
+
+            <div class="detail-box">
+                <span class="detail-icon">🌍</span>
+
+                <div>
+                    <span class="detail-label">Destination</span>
+                    <strong>{{ trip["destination"] }}</strong>
+                </div>
+            </div>
+
+
+            <div class="detail-box">
+                <span class="detail-icon">📅</span>
+
+                <div>
+                    <span class="detail-label">Duration</span>
+                    <strong>{{ trip["days"] }} Days</strong>
+                </div>
+            </div>
+
+
+            <div class="detail-box">
+                <span class="detail-icon">👥</span>
+
+                <div>
+                    <span class="detail-label">Travelers</span>
+                    <strong>{{ trip["people"] }} People</strong>
+                </div>
+            </div>
+
+
+            <div class="detail-box">
+                <span class="detail-icon">💰</span>
+
+                <div>
+                    <span class="detail-label">Budget</span>
+                    <strong>₹{{ trip["budget"] }}</strong>
+                </div>
+            </div>
+
+        </section>
+
+
+        <!-- INTERESTS -->
+        <section class="trip-card">
+
+            <h2>❤️ Your Interests</h2>
+
+            <p class="trip-details-interests">
+                {{ trip["interests"] }}
+            </p>
+
+        </section>
+
+
+        <!-- COMPLETE ITINERARY -->
+        <section class="answer-section">
+
+            <div class="answer-header">
+
+                <div>
+                    <h2>✈️ Complete Travel Itinerary</h2>
+
+                    <p>
+                        Your personalized travel plan for
+                        <strong>{{ trip["destination"] }}</strong>
+                    </p>
+                </div>
+
+            </div>
+
+
+            <div
+                class="answer-content"
+                style="white-space: pre-wrap;"
+            >
+                {{ trip["itinerary"] }}
+            </div>
+
+        </section>
+
+
+        <!-- ACTION BUTTONS -->
+        <div class="trip-actions">
+
+            <a href="/planner" class="generate-button">
+                ✨ Create New Trip
+            </a>
+
+            <a href="/saved-trips" class="back-button">
+                ← Back to Saved Trips
+            </a>
+
+        </div>
+
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer class="home-footer">
+
+        <p>
+            🌍 Smart Travel Planner
+            <br>
+            Your AI-powered travel companion
+        </p>
+
+    </footer>
+
+</body>
+
+</html>

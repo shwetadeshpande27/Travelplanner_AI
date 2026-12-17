@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Saved Trips | Smart Travel Planner</title>
+
+    <link
+        rel="stylesheet"
+        href="/static/css/style.css"
+    >
+
+</head>
+
+
+<body class="planner-page">
+
+
+    <!-- ========================================================= -->
+    <!-- HEADER -->
+    <!-- ========================================================= -->
+
+    <header class="planner-header">
+
+        <div class="planner-header-inner">
+
+            <a
+                href="/"
+                class="planner-logo"
+            >
+                🌍 Smart Travel Planner
+            </a>
+
+
+            <nav class="planner-nav">
+
+                <a href="/">
+                    Home
+                </a>
+
+                <a href="/planner">
+                    Plan Trip
+                </a>
+
+                <a href="/saved-trips">
+                    Saved Trips
+                </a>
+
+            </nav>
+
+        </div>
+
+    </header>
+
+
+    <!-- ========================================================= -->
+    <!-- MAIN -->
+    <!-- ========================================================= -->
+
+    <main class="planner-container">
+
+
+        <!-- ===================================================== -->
+        <!-- PAGE HERO -->
+        <!-- ===================================================== -->
+
+        <section class="hero">
+
+            <div class="hero-title">
+                Your <span>Saved Trips</span>
+            </div>
+
+            <div class="hero-text">
+
+                Access your previously generated travel
+                itineraries anytime.
+
+            </div>
+
+        </section>
+
+
+        <!-- ===================================================== -->
+        <!-- TRIPS -->
+        <!-- ===================================================== -->
+
+        {% if trips %}
+
+        <section class="saved-trips-container">
+
+            {% for trip in trips %}
+
+            <article class="trip-card">
+
+
+                <!-- TRIP TITLE -->
+
+                <h2>
+                    🌍 {{ trip["destination"] }}
+                </h2>
+
+
+                <!-- TRIP INFORMATION -->
+
+                <div class="trip-info">
+
+                    <p>
+                        📅
+                        <strong>Duration:</strong>
+                        {{ trip["days"] }} days
+                    </p>
+
+                    <p>
+                        👥
+                        <strong>Travelers:</strong>
+                        {{ trip["people"] }} people
+                    </p>
+
+                    <p>
+                        💰
+                        <strong>Budget:</strong>
+                        ₹{{ trip["budget"] }}
+                    </p>
+
+                    <p>
+                        ❤️
+                        <strong>Interests:</strong>
+                        {{ trip["interests"] }}
+                    </p>
+
+                </div>
+
+
+                <!-- VIEW BUTTON -->
+
+                <a
+                    href="/trip/{{ trip['id'] }}"
+                    class="view-button"
+                >
+                    View Complete Trip →
+                </a>
+
+
+            </article>
+
+            {% endfor %}
+
+        </section>
+
+        {% else %}
+
+
+        <!-- ===================================================== -->
+        <!-- EMPTY STATE -->
+        <!-- ===================================================== -->
+
+        <section class="empty-message">
+
+            <div class="empty-icon">
+                ✈️
+            </div>
+
+            <h2>
+                No Saved Trips Yet
+            </h2>
+
+            <p>
+                You haven't saved any travel plans yet.
+                Create your first AI-powered itinerary!
+            </p>
+
+
+            <a
+                href="/planner"
+                class="back-button"
+            >
+                ✨ Create My First Trip
+            </a>
+
+        </section>
+
+        {% endif %}
+
+
+        <!-- ===================================================== -->
+        <!-- BOTTOM ACTION -->
+        <!-- ===================================================== -->
+
+        <div
+            style="
+                text-align:center;
+                margin-top:35px;
+            "
+        >
+
+            <a
+                href="/planner"
+                class="back-button"
+            >
+                ← Plan Another Trip
+            </a>
+
+        </div>
+
+
+    </main>
+
+
+    <!-- ========================================================= -->
+    <!-- FOOTER -->
+    <!-- ========================================================= -->
+
+    <footer class="home-footer">
+
+        <p>
+
+            🌍 Smart Travel Planner
+
+            <br>
+
+            Your AI-powered travel companion
+
+        </p>
+
+    </footer>
+
+
+</body>
+
+</html>
